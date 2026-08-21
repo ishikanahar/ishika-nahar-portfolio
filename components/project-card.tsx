@@ -223,6 +223,7 @@ function LivePreview({
   if (slug === 'owkin-foundation-model-evaluation') return <OwkinLive />
   if (slug === 'health-text-robustness') return <RobustnessLive />
   if (slug === 'neural-decoder-steinmetz') return <NeuralLive />
+  if (slug === 'complaint-review-dashboard') return <AnalyticsLive />
 
   if (preview) {
     return (
@@ -706,6 +707,102 @@ function NeuralLive() {
         />
       </div>
       <p className="text-[9px] text-white/55">Population activity → choice</p>
+    </div>
+  )
+}
+
+const ANALYTICS_ROWS = ['A', 'B', 'C', 'D'] as const
+const ANALYTICS_BASE = [
+  [6.2, 5.9, 7.1, 41.2],
+  [5.8, 6.4, 5.5, 7.8],
+  [6.9, 5.2, 6.1, 5.8],
+  [5.4, 7.0, 6.6, 5.9],
+]
+const ANALYTICS_SCENES = [
+  { label: 'Line×supplier', hot: [0, 3] as const, callout: 'Line A · Supplier Beta 41.2%' },
+  { label: 'Firmware', hot: [1, 1] as const, callout: 'v2.0.1 Software Freeze 2.64×' },
+  { label: 'Mapping', hot: [2, 2] as const, callout: '50% product-map mismatch' },
+]
+
+function AnalyticsLive() {
+  const [scene, setScene] = useState(0)
+  const [pulse, setPulse] = useState(0)
+
+  useEffect(() => {
+    const sceneId = window.setInterval(
+      () => setScene((v) => (v + 1) % ANALYTICS_SCENES.length),
+      1800,
+    )
+    const pulseId = window.setInterval(() => setPulse((v) => v + 1), 400)
+    return () => {
+      window.clearInterval(sceneId)
+      window.clearInterval(pulseId)
+    }
+  }, [])
+
+  const active = ANALYTICS_SCENES[scene]
+  const [hotR, hotC] = active.hot
+
+  const cellColor = (v: number, isHot: boolean) => {
+    if (isHot) return 'bg-[#c45c4a] text-white shadow-sm scale-[1.04]'
+    if (v >= 8) return 'bg-[#d9e3e8] text-[#17324d]'
+    return 'bg-[#eef3f5] text-[#61727d]'
+  }
+
+  return (
+    <div className="flex h-full w-full flex-col justify-between bg-[#f5f8fa] p-2.5 text-[#17324d]">
+      <div className="flex items-center justify-between gap-1">
+        <span className="rounded-full bg-white px-1.5 py-0.5 text-[8px] font-semibold uppercase tracking-wider text-[#2f7f83] shadow-sm">
+          Analytics
+        </span>
+        <div className="flex gap-0.5">
+          {ANALYTICS_SCENES.map((s, idx) => (
+            <span
+              key={s.label}
+              className={cn(
+                'rounded px-1 py-0.5 text-[7px] font-semibold transition-all duration-300',
+                idx === scene
+                  ? 'bg-[#17324d] text-white'
+                  : 'bg-white/80 text-[#61727d]',
+              )}
+            >
+              {s.label}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-1.5 grid flex-1 grid-cols-[auto_1fr_1fr_1fr_1fr] gap-0.5">
+        {ANALYTICS_ROWS.map((row, r) => (
+          <div key={row} className="contents">
+            <span className="flex items-center pr-1 text-[7px] font-medium text-[#61727d]">
+              L{row}
+            </span>
+            {ANALYTICS_BASE[r].map((v, c) => {
+              const highlight = r === hotR && c === hotC
+              return (
+                <div
+                  key={`${row}-${c}`}
+                  className={cn(
+                    'flex items-center justify-center rounded-[3px] text-[7px] font-semibold tabular-nums transition-all duration-500',
+                    cellColor(v, highlight),
+                    highlight && pulse % 2 === 0 ? 'ring-1 ring-[#17324d]/25' : '',
+                  )}
+                >
+                  {v.toFixed(1)}%
+                </div>
+              )
+            })}
+          </div>
+        ))}
+      </div>
+
+      <p
+        key={active.label}
+        className="mt-1 truncate text-[8px] font-medium text-[#2f7f83] transition-opacity duration-500"
+      >
+        {active.callout}
+      </p>
     </div>
   )
 }
