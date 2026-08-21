@@ -65,6 +65,8 @@ export interface Project {
   learned: string
   nextSteps?: string
   figures?: { src: string; alt: string; caption: string }[]
+  /** Optional interactive demo embed (iframe) on the case-study page */
+  demoEmbed?: { href: string; title: string }
 }
 
 export const projects: Project[] = [
@@ -325,6 +327,103 @@ export const projects: Project[] = [
       'A useful personal AI needs structured state, retrieval, and a policy for silence — not only a chat box.',
     nextSteps:
       'Host the backend, wire one real context source end-to-end, and evaluate retrieval + nudge timing.',
+  },
+
+  {
+    slug: 'complaint-review-dashboard',
+    title: 'Product Analytics',
+    summary:
+      'Joined a 10k-row event log to a product catalog, audited product mapping, and surfaced persistent firmware and line–supplier concentrations in an interactive analytics dashboard.',
+    organization: 'Independent',
+    context: 'Analytics',
+    timeline: '2026',
+    categories: ['Data Science', 'Product'],
+    coreTech: ['Python', 'SQL / SQLite', 'Pandas', 'Plotly', 'HTML dashboard'],
+    headlineResult:
+      'Built a product analytics dashboard highlighting a 50% product-mapping mismatch, a 2.64× Software Freeze concentration on firmware v2.0.1, and a 6.49× Stitching Fray signal on Line A + Supplier Beta.',
+    featured: false,
+    workGroup: 'projects',
+    accent: 3,
+    ctaLabel: 'Explore the Case Study',
+    role: 'End-to-end product analytics — data validation, SQL modeling, signal investigation, recommendations, and dashboard delivery.',
+    links: [
+      {
+        label: 'Open interactive dashboard',
+        href: '/projects/complaint-review/index.html',
+      },
+    ],
+    demoEmbed: {
+      href: '/projects/complaint-review/index.html',
+      title: 'Interactive product analytics dashboard',
+    },
+    problem:
+      'Product teams often have an event log and a separate product catalog. Before trusting product-level rollups, the sources need validation — and real operational signals have to be separated from mapping noise.',
+    whyItMatters:
+      'Product analytics only help if joins are trustworthy and concentrations are persistent. A wrong product map can invent “hot” SKUs; a real line–supplier or firmware pattern can prioritize the next investigation.',
+    data: [
+      'Event / complaint log — 10,000 rows × 12 columns.',
+      'Product catalog — 20 products joined on Device_ID = Product_ID.',
+      'Operational fields including issue type, firmware version, manufacturing line, supplier, shift, and time.',
+    ],
+    approach:
+      'Validated grain and join keys first, built a reusable SQL view over event + product fields, audited semantic product/category mapping, then concentrated on subgroup signals that stayed elevated across months and device mix. Packaged findings into an interactive HTML dashboard.',
+    pipeline: [
+      { label: 'Sources', detail: 'Event log + product catalog' },
+      { label: 'Validate', detail: 'Grain, IDs, left-join integrity' },
+      { label: 'SQL model', detail: 'Reusable event×product view' },
+      { label: 'Signal hunt', detail: 'Firmware · line×supplier · mapping audit' },
+      { label: 'Dashboard', detail: 'Plotly product analytics HTML' },
+    ],
+    contribution: [
+      'Confirmed one-to-one product lookup (10k rows in, 10k out, zero unmatched events).',
+      'Flagged a semantic product/category mismatch affecting 5,033 events (50.33%) so product rollups stayed provisional.',
+      'Quantified Software Freeze concentration on firmware v2.0.1 (58.2% vs 22.0% earlier — 2.64×) across the full year.',
+      'Isolated Stitching Fray on Line A + Supplier Beta (41.2% vs 6.3% elsewhere — 6.49×), persistent by month and within Device IDs.',
+      'Shipped an interactive product analytics dashboard for stakeholder review.',
+    ],
+    technicalDetails: [
+      'Python + Pandas for profiling and Plotly figure generation; SQLite for the reusable analysis model.',
+      'Literal firmware label N/A treated as not-applicable (excluded from version comparisons), not as missing data.',
+      'Concentration and effect-size framing for operational signals; lower-priority factors deprioritized after checks.',
+      'Self-contained review HTML for walkthroughs without a separate BI tool.',
+    ],
+    challenges: [
+      'Product IDs join cleanly, but semantic product/category labels disagree for half the file — structural join ≠ trustworthy mapping.',
+      'Common issue types can look “hot” globally; signals only matter when concentrated in a specific firmware or line–supplier cell and persistent over time.',
+      'Event data supports investigation prioritization, not causal proof.',
+    ],
+    results: [
+      'Mapping: reconcile product/category labels before product-level reporting (≈50% of events affected).',
+      'Firmware: review v2.0.1 — Software Freeze 2.64× more concentrated than earlier versions, year-long.',
+      'Manufacturing: process review for Line A + Supplier Beta — Stitching Fray 6.49× vs other combinations.',
+      'Deliverable: interactive product analytics dashboard for end-to-end findings review.',
+    ],
+    limitations:
+      'Concentrations are associative signals for follow-up, not root-cause proof. Results reflect the analysis window in the source extract.',
+    learned:
+      'Validate the join and the semantics before celebrating a dashboard. Useful product analytics separate mapping debt from persistent operational concentrations.',
+    figures: [
+      {
+        src: '/projects/complaint-review/figures/01_complaint_concentration.png',
+        alt: 'Overall issue mix',
+        caption: 'Baseline issue mix used to judge whether subgroup spikes are unusual.',
+      },
+      {
+        src: '/projects/complaint-review/figures/02_firmware_signal.png',
+        alt: 'Firmware Software Freeze concentration',
+        caption: 'Software Freeze share by firmware version — elevated on v2.0.1.',
+      },
+      {
+        src: '/projects/complaint-review/figures/03_line_supplier_heatmap.png',
+        alt: 'Line and supplier Stitching Fray heatmap',
+        caption: 'Line A × Supplier Beta Stitching Fray concentration vs other cells.',
+      },
+      {
+        src: '/projects/complaint-review/figures/04_product_mapping_audit.png',
+        alt: 'Product mapping audit',
+        caption: 'Product/category mapping audit flagging widespread semantic mismatch.',
+      },
+    ],
   },
 
   {

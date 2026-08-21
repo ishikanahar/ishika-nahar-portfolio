@@ -31,6 +31,10 @@ const PREVIEWS: Record<string, { src: string; alt: string }> = {
     src: '/projects/skillsoft/slide-01.png',
     alt: 'Skillsoft presentation slide',
   },
+  'complaint-review-dashboard': {
+    src: '/projects/complaint-review/figures/03_line_supplier_heatmap.png',
+    alt: 'Line–supplier complaint concentration heatmap',
+  },
 }
 
 const BLURBS: Record<string, string> = {
@@ -51,6 +55,8 @@ const BLURBS: Record<string, string> = {
     'Pose → features → behavior labels for two interacting mice.',
   'owkin-foundation-model-evaluation':
     'certify(prediction) evidence cards for pathology FM claims.',
+  'complaint-review-dashboard':
+    'Product analytics on 10k events — mapping audit + concentration signals.',
 }
 
 /** Deep-link to the interactive section when a case study has one. */
@@ -59,6 +65,7 @@ const CASE_STUDY_HASH: Record<string, string> = {
   'luveo-compliance-copilot': '#walkthrough',
   'owkin-foundation-model-evaluation': '#certify',
   momentum: '#demo',
+  'complaint-review-dashboard': '#dashboard',
 }
 
 const METRICS: Record<string, string> = {
@@ -70,6 +77,7 @@ const METRICS: Record<string, string> = {
   'style-adaptive-extraction': '3 writing styles',
   'luveo-compliance-copilot': 'Langfuse tracing',
   'skillsoft-product-analytics': 'CAISY beta insights',
+  'complaint-review-dashboard': '2.64× firmware · 6.49× line–supplier',
 }
 
 export function ProjectCard({

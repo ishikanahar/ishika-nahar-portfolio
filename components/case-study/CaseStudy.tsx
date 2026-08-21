@@ -183,6 +183,37 @@ export function CaseStudy({
           <PipelineDiagram steps={project.pipeline} />
         </Block>
 
+        {project.demoEmbed && (
+          <Block id="dashboard" title={project.demoEmbed.title}>
+            <p>
+              Interactive walkthrough of the complaint mix, mapping audit, and
+              operational signals. Open fullscreen if the embed feels tight.
+            </p>
+            <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+              <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-2">
+                <span className="truncate text-xs text-muted-foreground">
+                  {project.demoEmbed.href}
+                </span>
+                <a
+                  href={project.demoEmbed.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-primary hover:underline"
+                >
+                  Fullscreen
+                  <ExternalLink className="size-3" />
+                </a>
+              </div>
+              <iframe
+                title={project.demoEmbed.title}
+                src={project.demoEmbed.href}
+                className="h-[min(78vh,820px)] w-full bg-background"
+                loading="lazy"
+              />
+            </div>
+          </Block>
+        )}
+
         <Block id="contribution" title="My contribution">
           <Bullets items={project.contribution} />
         </Block>
