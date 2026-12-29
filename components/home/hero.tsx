@@ -17,6 +17,14 @@ export function Hero() {
 
       <div data-brain className="absolute left-[-6%] top-16 h-[37svh] w-[96%] lg:hidden" aria-hidden="true" />
 
+      <a
+        href="#explore"
+        className="absolute left-[4%] top-[28svh] z-20 inline-flex min-h-10 items-center gap-2 rounded-full border border-foreground/15 bg-background/90 px-3.5 text-[0.92rem] font-medium shadow-[0_10px_28px_rgba(16,40,35,0.1)] backdrop-blur-sm transition-transform hover:-translate-y-0.5 lg:left-[44%] lg:top-[28%]"
+      >
+        <span className="rec-dot" aria-hidden="true" />
+        Explore my brain
+      </a>
+
       {/* portrait: first on phones, beside the text on desktop */}
       <HeroPortrait src={photos.portrait.cutout} alt={photos.portrait.alt} />
 
@@ -41,9 +49,6 @@ export function Hero() {
             </a>
             <a href="#contact" className="link">
               Contact me
-            </a>
-            <a href="#explore" className="link">
-              Explore my brain
             </a>
           </div>
           <dl className="mt-8 max-w-[35rem] border-t border-foreground/50 pt-4 leading-snug">
