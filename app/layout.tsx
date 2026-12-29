@@ -1,81 +1,80 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Inter, Space_Grotesk, JetBrains_Mono } from 'next/font/google'
-import { ThemeProvider } from '@/components/theme-provider'
+import { DM_Sans, IBM_Plex_Mono, Newsreader } from 'next/font/google'
 import './globals.css'
 
-const inter = Inter({
+const news = Newsreader({
   subsets: ['latin'],
-  variable: '--font-inter',
+  variable: '--font-news',
+  display: 'swap',
+  axes: ['opsz'],
+  style: ['normal', 'italic'],
+})
+
+const dm = DM_Sans({
+  subsets: ['latin'],
+  variable: '--font-dm',
   display: 'swap',
 })
 
-const spaceGrotesk = Space_Grotesk({
+const plex = IBM_Plex_Mono({
   subsets: ['latin'],
-  variable: '--font-space-grotesk',
+  weight: ['400', '500'],
+  variable: '--font-plex',
   display: 'swap',
 })
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono-jetbrains',
-  display: 'swap',
-})
+const TITLE = 'Ishika Nahar: Computational Neuroscience, Machine Learning & Healthcare AI'
+const DESCRIPTION =
+  'Cognitive Science Honors student at UC San Diego, double majoring in Cognitive Science and Neurobiology. I study how the brain shapes behavior and build machine learning systems for neuroscience and healthcare.'
+
+const SHARE_TITLE = 'Ishika Nahar | Computational Neuroscience & Healthcare AI'
+const SHARE_DESCRIPTION = 'UC San Diego Cognitive Science and Neurobiology student building machine learning for neuroscience and healthcare.'
+const SHARE_IMAGE = { url: '/share.jpg', width: 1200, height: 630, type: 'image/jpeg', alt: 'Ishika Nahar beside a 3D brain' }
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://ishikanahar.com'),
-  title: {
-    default: 'Ishika — Applied AI, Data Science & Machine Learning',
-    template: '%s · Ishika',
-  },
-  description:
-    'Let’s build the things we wish already existed. Applied AI, data science, and machine learning portfolio — UC San Diego.',
+  title: { default: TITLE, template: '%s · Ishika Nahar' },
+  description: DESCRIPTION,
   keywords: [
-    'Ishika',
     'Ishika Nahar',
-    'Applied AI',
-    'Machine Learning',
-    'Data Science',
-    'AI Engineer Intern',
+    'Computational Neuroscience',
+    'Neural Decoding',
+    'Behavioral Machine Learning',
+    'Healthcare AI',
+    'AI Evaluation',
     'UC San Diego',
-    'LLM Evaluation',
-    'Computer Vision',
   ],
   authors: [{ name: 'Ishika Nahar' }],
+  icons: {
+    icon: [
+      { url: '/icon-light-32x32.png', type: 'image/png', sizes: '32x32' },
+      { url: '/icon.svg', type: 'image/svg+xml', sizes: 'any' },
+    ],
+    apple: '/apple-icon.png',
+  },
   openGraph: {
-    title: 'Ishika — Applied AI, Data Science & Machine Learning',
-    description:
-      'Let’s build the things we wish already existed. Applied ML, AI evaluation, and data science.',
+    title: SHARE_TITLE,
+    description: SHARE_DESCRIPTION,
+    siteName: 'Ishika Nahar',
     type: 'website',
     locale: 'en_US',
     url: 'https://ishikanahar.com',
-    images: [
-      {
-        url: '/og.png',
-        width: 1200,
-        height: 630,
-        alt: 'Ishika Nahar — Applied AI, Data Science & Machine Learning',
-      },
-    ],
+    images: [SHARE_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Ishika — Applied AI, Data Science & Machine Learning',
-    description:
-      'Let’s build the things we wish already existed.',
-    images: ['/og.png'],
+    title: SHARE_TITLE,
+    description: SHARE_DESCRIPTION,
+    images: [SHARE_IMAGE],
   },
-  generator: 'v0.app',
 }
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  colorScheme: 'light dark',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#e8f2ee' },
-    { media: '(prefers-color-scheme: dark)', color: '#1a1228' },
-  ],
+  colorScheme: 'light',
+  themeColor: '#f7f7f2',
 }
 
 export default function RootLayout({
@@ -86,18 +85,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} bg-background`}
+      className={`${news.variable} ${dm.variable} ${plex.variable} bg-background`}
     >
-      <body className="overflow-x-hidden font-sans antialiased">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="light"
-          enableSystem
-          disableTransitionOnChange
-        >
-          {children}
-        </ThemeProvider>
+      <body className="font-sans antialiased">
+        {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

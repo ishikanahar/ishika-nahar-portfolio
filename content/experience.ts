@@ -12,41 +12,57 @@ export interface ExperienceRole {
 
 export const experienceRoles: ExperienceRole[] = [
   {
+    id: 'rangel',
+    organization: 'Rangel Lab, UC San Diego',
+    title: 'Cognitive Science Honors Thesis',
+    timeline: 'Fall 2026 to present',
+    location: 'San Diego, CA',
+    context:
+      'Designing and carrying out an honors thesis on neural dynamics in the recipient of prosocial aid, with Dr. Lara Rangel.',
+    bullets: [
+      'Developed a proposal to study neural activity in a restrained rat as a partner learns to release it.',
+      'Defined the recipient’s behavioral states across restraint, release and after release, including self-grooming, social sniffing and allogrooming.',
+      'Proposed aligning behavioral annotations with neural recordings to compare local field potential spectra across states and test whether neural activity predicts behavior.',
+    ],
+    skills: ['LFP analysis', 'Behavioral annotation', 'Neural decoding (proposed)', 'Honors research'],
+    caseStudySlug: 'rangel-prosocial-aid',
+  },
+  {
     id: 'luveo',
     organization: 'Luveo Health',
     title: 'Machine Learning Intern',
-    timeline: 'June 2026 – Present',
+    timeline: 'June to September 2026',
     location: 'San Diego, CA',
     context:
-      'Extending an AI compliance copilot that turns structured healthcare-compliance results into clear, actionable explanations.',
+      'Built evaluation tooling for Pip, a hospital-pharmacy compliance assistant, so engineers could trace why an answer went wrong.',
     bullets: [
-      'Mapped and extended compounding support across domain models, field semantics, API contracts, and tests.',
-      'Connected a React clinical sandbox to an authenticated FastAPI backend across HL7 v2.5 / FHIR R4 scenarios.',
-      'Instrumented the LLM explanation layer with Langfuse for end-to-end tracing of prompts, tools, and failures.',
+      'Built an evaluation pipeline linking each test run to the scenarios and responses it produced.',
+      'Extended automated checks across 43 pharmacy knowledge cards and tested how Pip handled missing clinical context.',
+      'Used Langfuse to inspect prompts, tool calls, and response times; built a React and FastAPI demo for eight medication scenarios using HL7 v2.5 and FHIR R4.',
     ],
-    skills: ['FastAPI', 'React', 'Langfuse', 'HL7 / FHIR', 'AI Evaluation'],
+    skills: ['PostgreSQL', 'Langfuse', 'FastAPI', 'React', 'AI Evaluation'],
     caseStudySlug: 'luveo-compliance-copilot',
   },
   {
     id: 'sternson',
-    organization: 'UC San Diego Neurobiology Lab (Sternson Lab)',
-    title: 'Data Engineer Research Assistant',
-    timeline: 'June 2025 – Present',
+    organization: 'Sternson Lab, UC San Diego',
+    title: 'Undergraduate Research Assistant',
+    timeline: '2025 to 2026',
     location: 'San Diego, CA',
     context:
       'Human-in-the-loop computer-vision pipeline to quantify social observational learning in mice.',
     bullets: [
-      'Trained SLEAP multi-animal pose models on 8,200 annotated frames across three labeling batches.',
-      'Engineered trajectory features, aligned them with ELAN annotations, and trained XGBoost (0.85 mean ROC-AUC, 5-fold CV).',
-      'Built raster visualizations and a PyQt review GUI; contributed analyses presented at SfN 2025.',
+      'Trained SLEAP pose models on 8,200 labeled frames to track four landmarks per mouse during social interactions.',
+      'Aligned movement features with human annotations in ELAN; trained XGBoost to detect social observation (0.85 mean ROC-AUC, 5-fold CV).',
+      'Built a PyQt tool to review ambiguous video segments alongside model predictions and behavioral labels.',
     ],
     skills: ['SLEAP', 'XGBoost', 'Python', 'ELAN', 'PyQt', 'Computer Vision'],
     caseStudySlug: 'sternson-behavioral-ml',
   },
   {
     id: 'owkin',
-    organization: 'Owkin Hackathon (K-Scope)',
-    title: 'Hackathon Teammate — Biomedical Model Evaluation',
+    organization: 'Owkin hackathon, first place',
+    title: 'Teammate, biomedical model evaluation',
     timeline: 'July 2026',
     location: 'San Francisco, CA',
     context:
@@ -62,22 +78,22 @@ export const experienceRoles: ExperienceRole[] = [
     id: 'skillsoft',
     organization: 'Skillsoft Corporation',
     title: 'Product & Content Strategy Intern',
-    timeline: 'July 2024 – September 2024',
+    timeline: 'July to September 2024',
     location: 'Remote',
     context:
-      'Analyzed CAISY beta conversation and learner-engagement data to inform prompting and audience targeting.',
+      'Analyzed CAISY conversation logs to inform prompting and audience targeting.',
     bullets: [
-      'Turned conversation logs into product recommendations for prompts and targeting.',
-      'Built Tableau / Power BI views that made cohort patterns usable for the product team.',
+      'Analyzed CAISY conversation logs in Power BI and Tableau.',
+      'Identified missing technical keywords behind poor course matches and presented examples to product, content, and engineering teams.',
     ],
     skills: ['Tableau', 'Power BI', 'Excel', 'Conversation Analytics'],
     caseStudySlug: 'skillsoft-product-analytics',
   },
   {
     id: 'momentum',
-    organization: 'Independent · UC San Diego × Y Combinator Hackathon',
-    title: 'Builder — MOMentum Personal AI Prototype',
-    timeline: '2025 – Present',
+    organization: 'MOMentum',
+    title: 'Independent builder, started at the UC San Diego × Y Combinator hackathon',
+    timeline: '2025 to present',
     location: 'San Diego, CA',
     context:
       'Context-aware personal AI prototype with interactive frontend and FastAPI + RAG + Claude backend.',
@@ -97,8 +113,8 @@ export const leadership = [
       'Presented lab analyses at the 2025 Society for Neuroscience Annual Meeting and demoed hackathon evaluation workflows to judges.',
   },
   {
-    title: 'Cross-functional collaboration',
+    title: 'Leadership beyond the lab',
     detail:
-      'Worked with neuroscientists, hackathon teammates across modeling/infra/UI, and product stakeholders translating data into decisions.',
+      'House captain at La Martinière for Girls in Kolkata; Muir College orientation leader welcoming new students at UC San Diego.',
   },
 ]

@@ -6,22 +6,25 @@
 export const site = {
   name: 'Ishika',
   fullName: 'Ishika Nahar',
-  role: 'Applied AI · Data Science · Machine Learning',
+  role: 'Computational Neuroscience / Machine Learning & Healthcare AI',
   school: 'UC San Diego',
   degree:
     'B.S. Cognitive Science (Machine Learning & Neural Computation) | B.S. Neurobiology',
-  graduation: 'Graduating July 2027',
+  graduation: 'Expected June 2027',
+  gpa: '3.8/4.0 Cognitive Science major GPA',
+  honors: 'Cognitive Science Honors · Provost Honors · FREEMIND Program 2026',
   location: 'San Diego, CA',
   origin: 'Kolkata, India',
   tagline: "Let's build the things we wish already existed.",
   intro:
-    "I'm a UC San Diego student working across applied machine learning, data science, and AI product development. I've used behavioral, healthcare, conversational, wearable, and biomedical data to train models, evaluate AI systems, and turn technical results into tools people can use.",
-  availability: 'Seeking internships · Fall 2026 & Summer 2027',
+    "I'm a Cognitive Science Honors student at UC San Diego, double majoring in Cognitive Science and Neurobiology. I study how the brain shapes behavior and build machine learning systems for neuroscience and healthcare.",
+  availability: 'Open to research and industry roles from June 2027',
   email: 'inahar@ucsd.edu',
+  phone: '(858) 214-9187',
   links: {
     linkedin: 'https://www.linkedin.com/in/ishikanahar05/',
     github: 'https://github.com/ishikanahar',
-    resume: '/IshikaNahar_Fall2026.pdf',
+    resume: '/Ishika_Nahar_Resume.pdf',
     scholar: '',
   },
 } as const

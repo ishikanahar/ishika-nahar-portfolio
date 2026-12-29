@@ -51,8 +51,8 @@ export const sternson = {
 
   meta: {
     organization: 'Sternson Lab, UC San Diego',
-    role: 'Data Engineer Research Assistant',
-    timeline: 'June 2025 to Present',
+    role: 'Undergraduate Research Assistant',
+    timeline: '2025 to 2026',
     location: 'San Diego, CA',
     domain: 'Behavioral Neuroscience',
     methods: [

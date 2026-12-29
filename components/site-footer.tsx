@@ -1,49 +1,40 @@
 import Link from 'next/link'
-import { site, isRealLink } from '@/content/site'
-import { SocialLinks } from '@/components/social-links'
+import { site } from '@/content/site'
+import { primaryNav } from '@/content/site-nav'
 
+/** Quiet colophon. Always on deep green, so every page ends in the same place. */
 export function SiteFooter() {
-  const year = new Date().getFullYear()
   return (
-    <footer className="border-t border-border/60">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-md">
-            <p className="font-display text-xl font-semibold tracking-tight text-balance">
-              Let&apos;s build the things we wish already existed.
-            </p>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Open to Applied AI, ML, and Data Science internships for Fall 2026
-              and Summer 2027.
-            </p>
-            {isRealLink(site.email) ? (
-              <a
-                href={`mailto:${site.email}`}
-                className="mt-3 inline-block text-sm font-medium text-primary underline-offset-4 hover:underline"
-              >
-                {site.email}
-              </a>
-            ) : (
-              <span className="mt-3 inline-block text-sm text-muted-foreground">
-                [Ishika: add email in content/site.ts]
-              </span>
-            )}
-          </div>
-
-          <div className="flex flex-col gap-3 md:items-end">
-            <SocialLinks />
-            <nav className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted-foreground">
-              <Link href="/work" className="hover:text-foreground">Projects</Link>
-              <Link href="/experience" className="hover:text-foreground">Experience</Link>
-              <Link href="/about" className="hover:text-foreground">About</Link>
-              <Link href="/contact" className="hover:text-foreground">Contact</Link>
-            </nav>
-          </div>
+    <footer data-tone="dark" className="relative">
+      <div className="absolute inset-0 -z-[2] bg-background" aria-hidden="true" />
+      <div className="wrap pb-8 pt-10">
+        <div data-anchor="baseline" className="mb-9 h-4 w-full" aria-hidden="true" />
+        <div className="flex flex-col gap-7 md:flex-row md:items-baseline md:justify-between">
+          <p className="font-display text-xl tracking-[-0.015em]">{site.fullName}</p>
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-7 gap-y-2 text-[0.95rem]">
+            {primaryNav.map((n) => (
+              <Link key={n.href} href={n.href} className="py-1 text-muted-foreground hover:text-foreground">
+                {n.label}
+              </Link>
+            ))}
+            <a
+              href={site.links.resume}
+              target="_blank"
+              rel="noreferrer"
+              className="py-1 text-muted-foreground hover:text-foreground"
+            >
+              Resume
+            </a>
+          </nav>
         </div>
-
-        <div className="mt-10 border-t border-border/60 pt-6 text-xs text-muted-foreground">
-          © {year} {site.name}. Built with care.
-        </div>
+        <p className="t-small mt-9 max-w-[75ch] text-muted-foreground">
+          The brain on this site is a modified version of the FreeSurfer <i>fsaverage</i> cortical surface, a group
+          average rather than anyone&apos;s scan.{' '}
+          <a href="/brain/LICENSE.txt" className="underline underline-offset-4 hover:text-foreground">
+            Credits and licence
+          </a>
+          . Its activity is decorative.
+        </p>
       </div>
     </footer>
   )

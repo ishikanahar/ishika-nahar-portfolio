@@ -1,23 +1,34 @@
 import Link from 'next/link'
-import { ArrowLeft } from 'lucide-react'
+import { PageShell } from '@/components/page-shell'
 
+export const metadata = { title: 'No response' }
+
+/** A stimulus, and the response that never came. */
 export default function NotFound() {
+  const flat = Array.from({ length: 160 }, (_, i) => `${i === 0 ? 'M' : 'L'}${200 + i * 5} ${(200 + Math.sin(i * 1.7) * 2.4 + Math.sin(i * 0.6) * 1.8).toFixed(1)}`).join('')
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center px-4 text-center">
-      <p className="font-mono text-sm text-primary">404</p>
-      <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight">
-        Page not found
-      </h1>
-      <p className="mt-2 max-w-sm text-muted-foreground text-pretty">
-        The page you&apos;re looking for doesn&apos;t exist or may have moved.
-      </p>
-      <Link
-        href="/"
-        className="mt-6 inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
-      >
-        <ArrowLeft className="size-4" />
-        Back home
-      </Link>
-    </div>
+    <PageShell>
+      <div className="wrap pb-24 pt-14 lg:pt-20">
+        <h1 className="t-hero">No response at 404 ms.</h1>
+        <figure className="mt-10">
+          <svg viewBox="0 0 1000 290" className="w-full" role="img" aria-label="A flat recording where an evoked response was expected">
+            <line x1="200" x2="200" y1="20" y2="250" stroke="var(--signal)" strokeWidth="1.5" />
+            <text x="190" y="34" textAnchor="end" className="fill-[color:var(--signal)] font-mono text-[14px]">you clicked</text>
+            <path d="M0 200 L200 200" stroke="currentColor" strokeWidth="1.6" />
+            <path d={flat} fill="none" stroke="currentColor" strokeWidth="1.6" />
+            <path d="M330 200C370 200 385 236 415 226S470 60 520 60 590 196 660 200" fill="none" stroke="var(--primary)" strokeDasharray="4 6" strokeWidth="1.5" />
+            <text x="565" y="78" className="fill-[color:var(--primary)] font-mono text-[14px]">what we hoped for</text>
+            <text x="604" y="236" textAnchor="middle" className="fill-current font-mono text-[14px]">404 ms</text>
+          </svg>
+        </figure>
+        <p className="t-lead mt-4 max-w-[34rem]">
+          The stimulus was delivered, but this page doesn’t exist. Probably a dropped synapse in the link.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-4">
+          <Link href="/" className="btn btn-solid">Back to the start</Link>
+          <Link href="/work" className="btn btn-line">See the work</Link>
+        </div>
+      </div>
+    </PageShell>
   )
 }

@@ -71,66 +71,126 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    slug: 'luveo-compliance-copilot',
-    title: 'Luveo Health Compliance Copilot',
+    slug: 'rangel-prosocial-aid',
+    title: 'Neural Dynamics of Receiving Prosocial Aid',
     summary:
-      'Extending and evaluating an AI copilot that translates structured healthcare-compliance results into clear, actionable explanations.',
+      'Honors research proposal: characterize oscillatory activity in a restrained rat across behavioral states while a partner learns to release it, then test whether neural features can predict those states.',
+    organization: 'Rangel Lab, UC San Diego',
+    context: 'Research',
+    timeline: 'Fall 2026 – Present',
+    location: 'San Diego, CA',
+    categories: ['Research', 'Machine Learning'],
+    coreTech: ['LFP', 'Behavioral annotation', 'Neural decoding (proposed)', 'CinePlex'],
+    headlineResult:
+      'Ongoing Cognitive Science Honors proposal — aims defined; no experimental results yet.',
+    featured: true,
+    workGroup: 'featured',
+    accent: 2,
+    statusBadge: 'Proposal',
+    ctaLabel: 'Explore the Case Study',
+    role: 'Cognitive Science Honors student — proposal design with Dr. Lara Rangel and graduate mentor Scott Kooiman.',
+    links: [],
+    problem:
+      'Most helping-behavior neuroscience focuses on the animal that helps. Less is known about neural dynamics in the animal receiving aid as social contact and release unfold.',
+    whyItMatters:
+      'Understanding the recipient’s neural and behavioral states complements opener-focused work and links interoceptive / affective circuits to socially situated behavior.',
+    data: [
+      'Planned analysis of existing electrophysiological and behavioral recordings from the lab’s helping-behavior task.',
+      'Primary modality: local field potentials (LFP); spike-sorted units not required for the primary aims.',
+      'Candidate regions under consideration: ACC, BLA, NAcSh, and insular cortex where recordings allow.',
+    ],
+    approach:
+      'Annotate behavioral states and events, characterize spectral/temporal LFP properties across states, then build decoding models that ask whether neural features predict those states on held-out recordings.',
+    pipeline: [
+      { label: 'Annotate', detail: 'Behavioral states + release events' },
+      { label: 'Align', detail: 'LFP ↔ behavior timelines' },
+      { label: 'Characterize', detail: 'Spectral / temporal LFP features' },
+      { label: 'Decode', detail: 'Predict states (proposed)' },
+    ],
+    contribution: [
+      'Wrote the COGS 190A honors proposal with two specific aims: neural characterization and computational decoding.',
+      'Defined recipient-centered behavioral states (e.g., grooming, immobility, struggling, social sniffing).',
+      'Framed a reproducible path from annotations and recordings to features, statistics, and models.',
+    ],
+    technicalDetails: [
+      'Proposal-stage only — interactive raster on this site is a labeled simulation, not lab data.',
+      'Aim 1: quantify oscillatory differences across behavioral states and regions.',
+      'Aim 2: evaluate whether LFP-derived features predict selected states with held-out evaluation.',
+    ],
+    challenges: [
+      'Usable session counts, regions, and event densities must be established after a preliminary recording review.',
+      'Periodic oscillations must be distinguished from aperiodic spectral changes when interpreting band power.',
+    ],
+    results: [
+      'No experimental results yet — this project is an active honors proposal.',
+    ],
+    limitations:
+      'Public pages describe aims and methods only. Do not treat the simulated raster as evidence from the Rangel Lab recordings.',
+    learned:
+      'A careful proposal separates what is already recorded from what still needs annotation, and keeps recipient-centered questions distinct from opener-focused literature.',
+  },
+
+  {
+    slug: 'luveo-compliance-copilot',
+    title: 'Luveo Health · Pharmacy Assistant Evaluation',
+    summary:
+      'Built an evaluation pipeline for Pip, a pharmacy assistant, linking each test run to scenarios and responses so engineers could trace why an answer went wrong.',
     organization: 'Luveo Health',
     context: 'Internship',
-    timeline: 'June 2026 – Present',
+    timeline: 'June 2026 – September 2026',
     location: 'San Diego, CA',
     categories: ['Applied AI', 'Healthcare'],
-    coreTech: ['FastAPI', 'React', 'Langfuse', 'AI Evaluation'],
+    coreTech: ['PostgreSQL', 'Langfuse', 'FastAPI', 'React', 'AI Evaluation'],
     headlineResult:
-      'Extended compounding support across domain models, field semantics, API contracts, and tests, then traced AI behavior end to end using Langfuse.',
+      'Evaluation runs linked to scenarios and chat responses; missing-context checks and a React/FastAPI medication demo.',
     featured: true,
     workGroup: 'featured',
     accent: 1,
     ctaLabel: 'Explore the Case Study',
-    role: 'Machine Learning Intern — extended the copilot backend and clinical sandbox, mapped compliance scenarios, and evaluated AI behavior with tracing.',
+    role: 'Machine Learning Intern — evaluation pipeline, missing-context tests, Langfuse tracing, and demo integration.',
     links: [],
     problem:
-      'Healthcare organizations must check clinical actions against interoperability standards and compliance rules. Luveo builds an AI copilot that reasons over these scenarios; rule execution, explanations, and the clinical sandbox needed extension and validation so outputs were correct and explainable.',
+      'When a pharmacy assistant answers incorrectly, engineers need a path from the failing run back to the scenario, retrieved evidence, and response — not only a final score.',
     whyItMatters:
-      'Near clinical and compliance decisions, teams need to see why a system reached a conclusion. Tracing and grounded knowledge separate a demo from something a compliance team could eventually trust.',
+      'Evaluation that preserves traceability turns “the model failed” into a debuggable failure mode near clinical and pharmacy workflows.',
     data: [
-      'Eight compliance scenarios mapped across HL7 v2.5, FHIR R4, and Pyxis / Omnicell-style dispensing payloads.',
-      'Synthetic data only — Phase 1 architecture and workflow validation.',
-      'Structured knowledge artifacts connecting domain rules to model-consumable formats.',
+      'Evaluation runs stored with linked scenarios and chat responses (PostgreSQL).',
+      'Pharmacy knowledge cards and regression cases for missing clinical context.',
+      'Demo medication scenarios using HL7 v2.5 and FHIR R4-style dispensing messages (fictional examples only).',
     ],
     approach:
-      'Traced results from rule execution through a FastAPI case view and explanation layer, connected a React clinical sandbox to an authenticated FastAPI backend, and extended compounding so scenarios flowed from payload to explanation.',
+      'Instrument evaluation so each run links to scenarios and responses, stress-test missing context, inspect prompts/tools/latency in Langfuse, and ship a small React + FastAPI demo of medication checks.',
     pipeline: [
-      { label: 'Synthetic event', detail: 'HL7 / FHIR / dispensing payload' },
-      { label: 'Rules engine', detail: 'Deterministic Pass / Warning / Fail' },
-      { label: 'FastAPI case view', detail: 'Structured result + evidence' },
-      { label: 'Explainer agent', detail: 'Grounded natural-language guidance' },
-      { label: 'Langfuse', detail: 'Trace prompts, tools, failures' },
+      { label: 'Scenario', detail: 'Pharmacy question / context' },
+      { label: 'Assistant', detail: 'Pip retrieves + responds' },
+      { label: 'Eval store', detail: 'PostgreSQL-linked run' },
+      { label: 'Trace', detail: 'Langfuse prompts / tools' },
+      { label: 'Demo', detail: 'React + FastAPI checks' },
     ],
     contribution: [
-      'Mapped and extended architecture normalizing Epic, Pyxis, and Omnicell-style events against pharmacy rules.',
-      'Built end-to-end demo integration connecting React, FastAPI, HL7 v2.5, and FHIR R4 across eight medication scenarios.',
-      'Instrumented the LLM explanation layer with Langfuse tracing.',
-      'Strengthened grounding with structured workflow and regulatory schemas.',
+      'Built an evaluation pipeline linking each test run to the scenarios and responses it produced.',
+      'Extended automated checks across pharmacy knowledge cards and wrote regression tests for missing clinical context.',
+      'Used Langfuse to inspect prompts, tool calls, and response times when answers were incomplete.',
+      'Built a React and FastAPI demo for medication scenarios and displayed the outcome of each check.',
     ],
     technicalDetails: [
-      'Backend: FastAPI with typed domain models and OpenAPI contracts.',
-      'Frontend: React clinical sandbox on authenticated endpoints.',
-      'Observability: Langfuse for prompts, tool calls, latency, failure modes.',
-      'Interoperability: HL7 v2.5, FHIR R4, dispensing-system payload semantics.',
+      'PostgreSQL for evaluation result storage and run linkage.',
+      'Langfuse for prompt, tool-call, and latency inspection.',
+      'React + FastAPI demo surface for medication check walkthroughs.',
+      'Public write-up uses fictional examples only — no proprietary records.',
     ],
     challenges: [
-      'Compounding support touched field semantics, domain models, loader tests, and the API contract together.',
-      'Incomplete explanations often came from missing knowledge artifacts, not only model behavior.',
+      'Incomplete answers often reflected missing context rather than a single model failure.',
+      'Useful evaluation required preserving the path from run → scenario → response.',
     ],
     results: [
-      'Eight synthetic scenarios return structured Pass, Warning, or Fail evaluations.',
-      'End-to-end AI behavior inspectable through Langfuse traces.',
+      'Engineers could trace a failing evaluation back to its source scenario and response.',
+      'Missing-context regressions and a demo walkthrough of medication checks.',
     ],
     limitations:
-      'Phase 1 uses synthetic data for architecture validation. Not a deployed clinical product and not validated regulatory guidance.',
+      'Internship work product; not a claim about production clinical performance. Examples on this site are fictional.',
     learned:
-      'Applied AI work is systems reasoning — following a result across payloads, rules, APIs, and UI — and evaluating whether a system can explain itself.',
+      'Applied AI evaluation is as much about linkage and missing-context tests as it is about a headline accuracy number.',
   },
 
   {
@@ -140,7 +200,7 @@ export const projects: Project[] = [
       'Built a human-in-the-loop workflow for tracking two interacting mice, extracting behavioral features, and evaluating observation-behavior predictions against corrected annotations.',
     organization: 'Sternson Lab, UC San Diego',
     context: 'Research',
-    timeline: 'June 2025 – Present',
+    timeline: '2025 – 2026',
     location: 'San Diego, CA',
     categories: ['Machine Learning', 'Computer Vision', 'Research'],
     coreTech: ['Computer Vision', 'SLEAP', 'XGBoost', 'Behavioral Data'],
@@ -330,103 +390,6 @@ export const projects: Project[] = [
   },
 
   {
-    slug: 'complaint-review-dashboard',
-    title: 'Product Analytics',
-    summary:
-      'Joined a 10k-row event log to a product catalog, audited product mapping, and surfaced persistent firmware and line–supplier concentrations in an interactive analytics dashboard.',
-    organization: 'Independent',
-    context: 'Analytics',
-    timeline: '2026',
-    categories: ['Data Science', 'Product'],
-    coreTech: ['Python', 'SQL / SQLite', 'Pandas', 'Plotly', 'HTML dashboard'],
-    headlineResult:
-      'Built a product analytics dashboard highlighting a 50% product-mapping mismatch, a 2.64× Software Freeze concentration on firmware v2.0.1, and a 6.49× Stitching Fray signal on Line A + Supplier Beta.',
-    featured: false,
-    workGroup: 'projects',
-    accent: 3,
-    ctaLabel: 'Explore the Case Study',
-    role: 'End-to-end product analytics — data validation, SQL modeling, signal investigation, recommendations, and dashboard delivery.',
-    links: [
-      {
-        label: 'Open interactive dashboard',
-        href: '/projects/complaint-review/index.html',
-      },
-    ],
-    demoEmbed: {
-      href: '/projects/complaint-review/index.html',
-      title: 'Interactive product analytics dashboard',
-    },
-    problem:
-      'Product teams often have an event log and a separate product catalog. Before trusting product-level rollups, the sources need validation — and real operational signals have to be separated from mapping noise.',
-    whyItMatters:
-      'Product analytics only help if joins are trustworthy and concentrations are persistent. A wrong product map can invent “hot” SKUs; a real line–supplier or firmware pattern can prioritize the next investigation.',
-    data: [
-      'Event / complaint log — 10,000 rows × 12 columns.',
-      'Product catalog — 20 products joined on Device_ID = Product_ID.',
-      'Operational fields including issue type, firmware version, manufacturing line, supplier, shift, and time.',
-    ],
-    approach:
-      'Validated grain and join keys first, built a reusable SQL view over event + product fields, audited semantic product/category mapping, then concentrated on subgroup signals that stayed elevated across months and device mix. Packaged findings into an interactive HTML dashboard.',
-    pipeline: [
-      { label: 'Sources', detail: 'Event log + product catalog' },
-      { label: 'Validate', detail: 'Grain, IDs, left-join integrity' },
-      { label: 'SQL model', detail: 'Reusable event×product view' },
-      { label: 'Signal hunt', detail: 'Firmware · line×supplier · mapping audit' },
-      { label: 'Dashboard', detail: 'Plotly product analytics HTML' },
-    ],
-    contribution: [
-      'Confirmed one-to-one product lookup (10k rows in, 10k out, zero unmatched events).',
-      'Flagged a semantic product/category mismatch affecting 5,033 events (50.33%) so product rollups stayed provisional.',
-      'Quantified Software Freeze concentration on firmware v2.0.1 (58.2% vs 22.0% earlier — 2.64×) across the full year.',
-      'Isolated Stitching Fray on Line A + Supplier Beta (41.2% vs 6.3% elsewhere — 6.49×), persistent by month and within Device IDs.',
-      'Shipped an interactive product analytics dashboard for stakeholder review.',
-    ],
-    technicalDetails: [
-      'Python + Pandas for profiling and Plotly figure generation; SQLite for the reusable analysis model.',
-      'Literal firmware label N/A treated as not-applicable (excluded from version comparisons), not as missing data.',
-      'Concentration and effect-size framing for operational signals; lower-priority factors deprioritized after checks.',
-      'Self-contained review HTML for walkthroughs without a separate BI tool.',
-    ],
-    challenges: [
-      'Product IDs join cleanly, but semantic product/category labels disagree for half the file — structural join ≠ trustworthy mapping.',
-      'Common issue types can look “hot” globally; signals only matter when concentrated in a specific firmware or line–supplier cell and persistent over time.',
-      'Event data supports investigation prioritization, not causal proof.',
-    ],
-    results: [
-      'Mapping: reconcile product/category labels before product-level reporting (≈50% of events affected).',
-      'Firmware: review v2.0.1 — Software Freeze 2.64× more concentrated than earlier versions, year-long.',
-      'Manufacturing: process review for Line A + Supplier Beta — Stitching Fray 6.49× vs other combinations.',
-      'Deliverable: interactive product analytics dashboard for end-to-end findings review.',
-    ],
-    limitations:
-      'Concentrations are associative signals for follow-up, not root-cause proof. Results reflect the analysis window in the source extract.',
-    learned:
-      'Validate the join and the semantics before celebrating a dashboard. Useful product analytics separate mapping debt from persistent operational concentrations.',
-    figures: [
-      {
-        src: '/projects/complaint-review/figures/01_complaint_concentration.png',
-        alt: 'Overall issue mix',
-        caption: 'Baseline issue mix used to judge whether subgroup spikes are unusual.',
-      },
-      {
-        src: '/projects/complaint-review/figures/02_firmware_signal.png',
-        alt: 'Firmware Software Freeze concentration',
-        caption: 'Software Freeze share by firmware version — elevated on v2.0.1.',
-      },
-      {
-        src: '/projects/complaint-review/figures/03_line_supplier_heatmap.png',
-        alt: 'Line and supplier Stitching Fray heatmap',
-        caption: 'Line A × Supplier Beta Stitching Fray concentration vs other cells.',
-      },
-      {
-        src: '/projects/complaint-review/figures/04_product_mapping_audit.png',
-        alt: 'Product mapping audit',
-        caption: 'Product/category mapping audit flagging widespread semantic mismatch.',
-      },
-    ],
-  },
-
-  {
     slug: 'health-text-robustness',
     title: 'Robustness of Health Text Classification',
     summary:
@@ -523,7 +486,7 @@ export const projects: Project[] = [
     categories: ['Machine Learning', 'Research'],
     coreTech: ['PCA', 'Logistic Regression', 'Permutation testing', 'Neuropixels'],
     headlineResult:
-      'ROC-AUC 0.884 ± 0.025 (5-fold CV); permutation p < 0.0001 vs null AUC ≈ 0.50.',
+      'ROC-AUC 0.884 ± 0.025 (5-fold CV); label-shuffled null AUC ≈ 0.505.',
     featured: false,
     workGroup: 'projects',
     accent: 2,
@@ -571,9 +534,12 @@ export const projects: Project[] = [
     ],
     results: [
       'ROC-AUC 0.884 ± 0.025; accuracy 0.799 ± 0.039 under 5-fold CV.',
-      'Permutation p-value < 0.0001 versus the label-shuffled null (mean null AUC ≈ 0.505).',
+      'Real AUC sits far outside the label-shuffled null (500 shuffles, mean null AUC ≈ 0.505).',
       'Decoder performance saturates near ~11 principal components — most usable signal lives in a compact subspace.',
     ],
+    /* BIPN 162 is a separate analysis of a separate dataset:
+       569 trials, 1,557 neurons, held-out accuracy 71.3%, 5-fold CV 75.2% ± 3.9,
+       200 shuffles averaging 47.2%. It is written up in components/case/studies/decoder.tsx. */
     limitations:
       'Single subject / session analysis. Decoding behavioral choice is not a claim about a specific causal circuit or generalizes across mice without further sessions.',
     learned:
@@ -585,6 +551,71 @@ export const projects: Project[] = [
         caption: 'Decoder ROC-AUC vs chance from the label-permutation null.',
       },
     ],
+  },
+
+  {
+    slug: 'designed-to-expire',
+    title: 'Designed to Expire',
+    summary:
+      'SYN 100 team prototype exploring how a shopping interface could make environmental impact, social impact, and waste easier to see before buying — paired with a concept Meta glasses overlay.',
+    organization: 'UC San Diego · SYN 100',
+    context: 'Independent',
+    timeline: '2025',
+    categories: ['Product'],
+    coreTech: ['HCI prototype', 'Product scoring (illustrative)', 'Team presentation'],
+    headlineResult:
+      'Presented Designed to Expire: product scores beside a concept wearable overlay — sample data only, not a shipped app.',
+    featured: false,
+    workGroup: 'projects',
+    accent: 4,
+    ctaLabel: 'Explore the Case Study',
+    role: 'SYN 100 teammate — concept, prototype presentation, and impact-communication framing.',
+    links: [],
+    figures: [
+      {
+        src: '/projects/designed-to-expire/hero.webp',
+        alt: 'Ishika showing the prototype on a laptop beside the DTE poster',
+        caption: 'Presenting Designed to Expire at UC San Diego.',
+      },
+    ],
+    problem:
+      'Shoppers usually see a price tag first. Environmental impact, social impact, and end-of-life waste are harder to notice at the moment of choice.',
+    whyItMatters:
+      'If impact cues stay buried in fine print, purchase decisions stay under-informed. An interface that surfaces those cues — carefully labeled as illustrative — can spark better product questions.',
+    data: [
+      'Fictional product example with illustrative environmental, social, and waste scores (sample data).',
+      'Concept overlay for a wearable display — not a claim that hardware ran the overlay in production.',
+      'Team poster and laptop prototype presented in SYN 100.',
+    ],
+    approach:
+      'Prototype a shopping view that reveals impact information beside price, then explore how a wearable overlay might surface the same cues in context. Keep all scores clearly marked as sample data.',
+    pipeline: [
+      { label: 'Product', detail: 'Fictional catalog item' },
+      { label: 'Scores', detail: 'Illustrative impact metrics' },
+      { label: 'Interface', detail: 'Before / after reveal' },
+      { label: 'Overlay concept', detail: 'Wearable glance (concept only)' },
+    ],
+    contribution: [
+      'Helped frame the “see more than the price tag” interaction for SYN 100.',
+      'Presented the prototype alongside the team poster (laptop + poster visible in documentation photo).',
+      'Kept impact numbers labeled as sample / illustrative rather than validated scores.',
+    ],
+    technicalDetails: [
+      'Classroom HCI / product prototype — not affiliated with Meta.',
+      'No claim of a shipped mobile app or validated scoring model.',
+      'Poster QR shown for documentation only; destination not verified for public linking.',
+    ],
+    challenges: [
+      'Impact communication can overclaim quickly — sample data must stay labeled.',
+      'Wearable overlays are easy to mock and hard to validate without hardware studies.',
+    ],
+    results: [
+      'Team presentation of Designed to Expire with a clickable before/after sample walkthrough on this site.',
+    ],
+    limitations:
+      'Course prototype with illustrative scores. Not a Meta product, not a production app, and not an audited impact methodology.',
+    learned:
+      'Good product storytelling shows the cue you wish existed — and honestly marks what is still fictional.',
   },
 
   {
@@ -640,7 +671,7 @@ export const projects: Project[] = [
     limitations:
       'Advertising competition project. Complementary to the applied AI / ML case studies.',
     learned:
-      'Clear storytelling and team coordination transfer directly into technical demos and interviews.',
+      'Clear storytelling and team coordination transfer directly into technical demos.',
   },
 
   {

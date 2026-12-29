@@ -1,109 +1,131 @@
 'use client'
 
-import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { FileText } from 'lucide-react'
-import { site, isRealLink } from '@/content/site'
+import { useEffect, useState } from 'react'
+import { site } from '@/content/site'
 import { primaryNav } from '@/content/site-nav'
-import { ThemeToggle } from '@/components/theme-toggle'
 import { cn } from '@/lib/utils'
 
-/** Shown in the top bar — logo goes Home; Résumé is the button on the right. */
-const barNav = primaryNav.filter(
-  (item) => item.label !== 'Résumé' && item.label !== 'Home',
-)
+/** Underline drawn as a single deflection rather than a rule. */
+function Wave() {
+  return (
+    <svg
+      viewBox="0 0 60 10"
+      preserveAspectRatio="none"
+      className="wave pointer-events-none absolute inset-x-0 -bottom-1.5 h-2.5 w-full overflow-visible"
+      aria-hidden="true"
+    >
+      <path
+        className="wave-path"
+        d="M0 6H22L25 6 28 1.5 31.5 9.5 34 6H60"
+        fill="none"
+        stroke="var(--signal)"
+        strokeWidth="1.3"
+        pathLength="120"
+      />
+    </svg>
+  )
+}
 
-/**
- * Mobile: identity row + full-width scrollable nav.
- * Desktop: single row with centered links.
- */
+/** The bar takes the tone of whatever section is passing beneath it. */
 export function SiteHeader() {
-  const pathname = usePathname()
-  const resumeHref = isRealLink(site.links.resume) ? site.links.resume : '/resume'
+  const path = usePathname()
+  const [dark, setDark] = useState(false)
+  const [moved, setMoved] = useState(false)
 
-  const isActive = (href: string) =>
-    href === '/' ? pathname === '/' : pathname.startsWith(href)
+  useEffect(() => {
+    let raf = 0
+    const read = () => {
+      raf = 0
+      setMoved(window.scrollY > 24)
+      const zones = document.querySelectorAll<HTMLElement>('main [data-tone="dark"]')
+      let d = false
+      zones.forEach((z) => {
+        const r = z.getBoundingClientRect()
+        if (r.top <= 20 && r.bottom >= 40) d = true
+      })
+      setDark(d)
+    }
+    const on = () => {
+      if (!raf) raf = requestAnimationFrame(read)
+    }
+    read()
+    window.addEventListener('scroll', on, { passive: true })
+    window.addEventListener('resize', on)
+    window.addEventListener('tonechange', on)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', on)
+      window.removeEventListener('resize', on)
+      window.removeEventListener('tonechange', on)
+    }
+  }, [path])
+
+  const active = (href: string) => path.startsWith(href)
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/60 bg-background/90 backdrop-blur-md">
-      <div className="mx-auto max-w-6xl px-3 sm:px-6">
-        {/* Identity + actions */}
-        <div className="flex h-14 items-center gap-2 sm:h-16 sm:gap-4">
-          <Link href="/" className="group flex min-w-0 shrink-0 items-center gap-2.5">
-            <Image
-              src="/about/headshot.png"
-              alt=""
-              width={32}
-              height={32}
-              className="size-8 shrink-0 rounded-full object-cover ring-2 ring-primary/25"
-              priority
-            />
-            <span className="min-w-0 leading-tight">
-              <span className="block truncate font-display text-sm font-semibold tracking-tight">
-                {site.fullName}
-              </span>
-              <span className="hidden text-[11px] text-muted-foreground sm:block">
-                Applied AI · ML · Data Science
-              </span>
-            </span>
-          </Link>
+    <header
+      data-tone={dark ? 'dark' : undefined}
+      className={cn(
+        'sticky top-0 z-50 text-foreground transition-colors duration-500',
+        moved ? 'bg-background' : 'bg-transparent',
+      )}
+    >
+      <a
+        href="#main"
+        className="absolute left-4 top-2 z-10 -translate-y-20 bg-foreground px-4 py-2 text-sm text-background focus:translate-y-0"
+      >
+        Skip to content
+      </a>
+      <div className="wrap flex h-16 items-center justify-between gap-4 lg:h-[4.5rem]">
+        <Link href="/" className="font-display text-[1.3rem] tracking-[-0.02em]" aria-label="Ishika Nahar, home">
+          {site.fullName}
+        </Link>
 
-          {/* Desktop nav */}
-          <nav
-            className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 md:flex"
-            aria-label="Primary"
-          >
-            {barNav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  'shrink-0 rounded-md px-3 py-2 text-sm font-medium transition-colors',
-                  isActive(item.href)
-                    ? 'bg-secondary text-foreground'
-                    : 'text-muted-foreground hover:bg-secondary/70 hover:text-foreground',
-                )}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="ml-auto flex shrink-0 items-center gap-1">
-            <ThemeToggle />
-            <a
-              href={resumeHref}
-              target={isRealLink(site.links.resume) ? '_blank' : undefined}
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-md bg-primary px-2.5 py-1.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90 sm:px-3.5 sm:py-2 sm:text-sm"
-            >
-              <FileText className="size-3.5 sm:size-4" />
-              <span className="hidden sm:inline">Résumé</span>
-            </a>
-          </div>
-        </div>
-
-        {/* Mobile nav — second row, swipeable */}
-        <nav
-          className="-mx-3 flex gap-0.5 overflow-x-auto border-t border-border/50 px-3 py-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:hidden"
-          aria-label="Primary"
-        >
-          {barNav.map((item) => (
+        <nav aria-label="Primary" className="hidden items-center gap-9 md:flex">
+          {primaryNav.map((n) => (
             <Link
-              key={item.href}
-              href={item.href}
-              className={cn(
-                'shrink-0 rounded-md px-3 py-1.5 text-xs font-medium transition-colors',
-                isActive(item.href)
-                  ? 'bg-secondary text-foreground'
-                  : 'text-muted-foreground hover:bg-secondary/70 hover:text-foreground',
-              )}
+              key={n.href}
+              href={n.href}
+              aria-current={active(n.href) ? 'page' : undefined}
+              className="relative py-1 text-[0.95rem]"
             >
-              {item.label}
+              {n.label}
+              <Wave />
             </Link>
           ))}
+          <a href={site.links.resume} target="_blank" rel="noreferrer" className="btn btn-line min-h-10 px-4 py-1.5">
+            Resume
+          </a>
         </nav>
+
+        <div className="flex items-center gap-5 md:hidden">
+          <a href={site.links.resume} target="_blank" rel="noreferrer" className="py-2 text-[0.95rem] font-medium">
+            Resume
+          </a>
+          <details className="group relative" key={path}>
+            <summary className="flex min-h-11 cursor-pointer list-none items-center text-[0.95rem] [&::-webkit-details-marker]:hidden">
+              <span className="group-open:hidden">Menu</span>
+              <span className="hidden group-open:inline">Close</span>
+            </summary>
+            <nav
+              aria-label="Primary"
+              className="absolute right-0 top-12 w-[min(78vw,18rem)] bg-background p-6 shadow-[0_24px_60px_-20px_rgb(16_40_35/0.4)]"
+            >
+              {primaryNav.map((n) => (
+                <Link
+                  key={n.href}
+                  href={n.href}
+                  aria-current={active(n.href) ? 'page' : undefined}
+                  className="block border-b py-3 font-display text-2xl last:border-0 aria-[current=page]:text-primary"
+                >
+                  {n.label}
+                </Link>
+              ))}
+            </nav>
+          </details>
+        </div>
       </div>
     </header>
   )

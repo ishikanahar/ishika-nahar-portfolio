@@ -2,10 +2,11 @@
 export type HomeDemoId =
   | 'sternson'
   | 'luveo'
-  | 'owkin'
+  | 'rangel'
+  | 'decoder'
   | 'momentum'
-  | 'style'
-  | 'skillsoft'
+  | 'owkin'
+  | 'dte'
 
 export const OPEN_HOME_DEMO_EVENT = 'open-home-demo'
 

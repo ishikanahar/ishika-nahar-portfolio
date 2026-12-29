@@ -1,28 +1,56 @@
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
-import { Hero } from '@/components/hero'
+import { MindStage } from '@/components/mind/mind-stage'
 import { LandingDemos } from '@/components/landing-demos'
-import { CapabilitiesSection } from '@/components/capabilities-section'
-import { FeaturedWork } from '@/components/featured-work'
-import { HomeExperience } from '@/components/home-experience'
-import { HomeCta } from '@/components/home-cta'
+import { ContactLines, CONTACT_COPY } from '@/components/contact-lines'
+import { ChapterRail } from '@/components/home/chapter-rail'
+import { Hero } from '@/components/home/hero'
+import { ChapterMark, DecodingScene, RangelScene, SternsonScene } from '@/components/home/research-scenes'
+import { CareScene } from '@/components/home/care-scene'
+import { ExploreScene } from '@/components/home/explore-scene'
+import { ExperienceScene } from '@/components/home/experience-scene'
+import { OutsideScene } from '@/components/home/outside-scene'
 
 /**
- * Hero → live demos (Sternson / Luveo / Owkin) → skills → featured → experience → CTA
+ * One continuous signal, from first impression to contact.
+ * Sections carry `data-scene`; MindStage reads them to drive the canvases.
  */
 export default function HomePage() {
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="overflow-x-clip">
       <SiteHeader />
-      <main className="flex-1">
-        <Hero />
-        <LandingDemos />
-        <CapabilitiesSection />
-        <FeaturedWork />
-        <HomeExperience />
-        <HomeCta />
-      </main>
-      <SiteFooter />
+      <div className="mind">
+        <main id="main">
+          <MindStage />
+          <ChapterRail />
+          <Hero />
+          <RangelScene />
+          <SternsonScene />
+          <div id="building">
+            <CareScene />
+          </div>
+          <div data-tone="dark" className="relative my-[22vh]">
+            <div className="mind-depth" aria-hidden="true" />
+            <DecodingScene />
+          </div>
+          <div data-scene="demos">
+            <LandingDemos />
+          </div>
+          <ExploreScene />
+          <ExperienceScene />
+          <OutsideScene />
+          <section id="contact" data-scene="contact" data-tone="dark" className="relative">
+            <div className="absolute inset-0 -z-[2] bg-background" aria-hidden="true" />
+            <div className="wrap py-28 lg:py-40">
+              <ChapterMark n="06">Contact</ChapterMark>
+              <h2 className="t-hero mt-5">Let’s talk.</h2>
+              <p className="t-lead mb-10 mt-6 max-w-[38rem]">{CONTACT_COPY}</p>
+              <ContactLines />
+            </div>
+          </section>
+        </main>
+        <SiteFooter />
+      </div>
     </div>
   )
 }

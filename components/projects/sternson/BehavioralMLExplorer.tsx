@@ -136,13 +136,13 @@ export function BehavioralMLExplorer({
 
     let plain: string
     if (obs >= 0.55) {
-      plain = `Your selected interval overlaps strongly with the corrected OBS annotation (${Math.round(obs * 100)}% of frames). ${headDelta} ${distDelta} This suggests orientation and proximity helped distinguish observation from unrelated movement — not proof of a neural mechanism.`
+      plain = `Your selected interval overlaps strongly with the corrected OBS annotation (${Math.round(obs * 100)}% of frames). ${headDelta} ${distDelta} This suggests orientation and proximity helped distinguish observation from unrelated movement. It is not proof of a neural mechanism.`
     } else if (dem >= 0.55) {
       plain = `Your interval overlaps more with corrected DEM observation (${Math.round(dem * 100)}% DEM vs ${Math.round(obs * 100)}% OBS). Compare the head-direction traces: DEM and OBS often orient differently during these bouts.`
     } else if (obs >= 0.25 || dem >= 0.25) {
       plain = `Partial overlap with corrected labels (${Math.round(dem * 100)}% DEM, ${Math.round(obs * 100)}% OBS). You may have caught the edge of a bout, or included frames where animals moved without a clear observation interval.`
     } else {
-      plain = `Low overlap with corrected observation labels (${Math.round(dem * 100)}% DEM, ${Math.round(obs * 100)}% OBS). The animals may still be moving — check whether head direction or nose-to-nose distance actually shift in your window.`
+      plain = `Low overlap with corrected observation labels (${Math.round(dem * 100)}% DEM, ${Math.round(obs * 100)}% OBS). The animals may still be moving. Check whether head direction or nose-to-nose distance actually shift in your window.`
     }
 
     setComparison(
@@ -153,23 +153,18 @@ export function BehavioralMLExplorer({
   const playheadPct = (currentTime / STERNSON_DURATION) * 100
 
   return (
-    <div className="space-y-4 overflow-x-hidden rounded-2xl border border-border bg-card p-3 sm:p-6">
+    <div className="space-y-4 overflow-x-hidden bg-card p-3 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-medium uppercase tracking-wider text-primary">
-            Interactive research preview · working prototype
-          </p>
-          <h3 className="mt-1 font-display text-lg font-semibold tracking-tight sm:text-xl">
+          <h3 className="t-3">
             Can you identify an observation episode?
           </h3>
           <p className="mt-1 max-w-2xl text-sm text-muted-foreground text-pretty">
             Watch the demonstrator (DEM) and observer (OBS), mark an interval,
-            then compare your judgment with the corrected behavioral annotation
-            and movement features — same interaction as the private explorer,
-            rebuilt in this portfolio’s design system.
+            then compare your judgment with the corrected annotation.
           </p>
         </div>
-        <span className="rounded-full border border-amber-500/40 bg-amber-500/10 px-2.5 py-1 text-[11px] font-medium text-amber-800 dark:text-amber-300">
+        <span className="t-small text-[color:var(--signal-ink)]">
           Pending lab approval
         </span>
       </div>
@@ -183,7 +178,7 @@ export function BehavioralMLExplorer({
         ].map((step) => (
           <li
             key={step}
-            className="rounded-lg border border-border bg-background px-3 py-2 text-xs font-medium"
+            className="t-small border-t border-border pt-2"
           >
             {step}
           </li>
@@ -335,7 +330,7 @@ export function BehavioralMLExplorer({
 
           <p className="text-xs text-muted-foreground">
             Drag across either behavior track below to select an interval. Labels
-            stay in this browser only — nothing is uploaded.
+            stay in this browser. Nothing is uploaded.
           </p>
 
           <div className="min-h-[3rem] rounded-lg border border-border px-3 py-2 text-sm">
@@ -378,7 +373,7 @@ export function BehavioralMLExplorer({
           <span className="inline-flex items-center gap-1.5">
             <i className="inline-block size-2.5 rounded-sm bg-[var(--obs)]" />
             OBS corrected observation
-            <Tip text="Manually corrected intervals for the observer. These are ground-truth labels — not live model predictions." />
+            <Tip text="Manually corrected intervals for the observer. These are ground-truth labels, not live model predictions." />
           </span>
         </div>
 
@@ -482,7 +477,7 @@ function AnnotationTrack({
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
       role="slider"
-      aria-label={`${title} timeline — drag to select`}
+      aria-label={`${title} timeline, drag to select`}
     >
       <span className="pointer-events-none absolute left-2 top-2 z-10 text-[11px] font-medium text-foreground drop-shadow">
         {title}
