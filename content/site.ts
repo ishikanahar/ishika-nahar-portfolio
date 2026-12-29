@@ -17,7 +17,7 @@ export const site = {
   origin: 'Kolkata, India',
   tagline: "Let's build the things we wish already existed.",
   intro:
-    "I'm a Cognitive Science Honors student at UC San Diego, double majoring in Cognitive Science and Neurobiology. I study how the brain shapes behavior and build machine learning systems for neuroscience and healthcare.",
+    "I'm a UC San Diego undergraduate double majoring in Cognitive Science and Neurobiology. I use machine learning to study behavior, analyze neural recordings and evaluate AI systems in healthcare.",
   availability: 'Open to research and industry roles from June 2027',
   email: 'inahar@ucsd.edu',
   phone: '(858) 214-9187',
@@ -25,6 +25,7 @@ export const site = {
     linkedin: 'https://www.linkedin.com/in/ishikanahar05/',
     github: 'https://github.com/ishikanahar',
     resume: '/Ishika_Nahar_Resume.pdf',
+    schedule: 'https://calendar.app.google/FnyboBAmKTWGaZhj8',
     scholar: '',
   },
 } as const

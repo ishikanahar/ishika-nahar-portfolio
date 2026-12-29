@@ -32,7 +32,7 @@ export function SternsonStudy() {
       <div className="wrap grid gap-10 py-16 sm:grid-cols-3 lg:py-20">
         <Figure value="8,200">frames labeled, in batches of 3,600, 3,600 and 1,000</Figure>
         <Figure value="4">landmarks on each of two animals: nose, both ears, tail base</Figure>
-        <Figure value="0.85">mean ROC-AUC for social observation, five-fold cross-validation</Figure>
+        <Figure value="0.85">mean ROC-AUC in five-fold cross-validation across frames. Neighboring frames are highly correlated, so this can overstate performance on new recordings</Figure>
       </div>
 
       <Row title="From pixels to a claim about behavior" aside="A pose model finds where a nose is. It does not know what the mouse is doing. That takes a second model and human labels.">

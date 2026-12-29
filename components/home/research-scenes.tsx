@@ -31,8 +31,8 @@ export function RangelScene() {
 
             <div className="mt-4 flex flex-wrap items-baseline gap-x-8 gap-y-3">
               <p className="t-small max-w-[30rem]">
-                <strong className="font-semibold">Fall 2026 thesis.</strong> I wrote the research design: the behavioral-state
-                vocabulary, the synchronization plan and two testable aims.
+                <strong className="font-semibold">Cognitive Science Honors thesis, Fall 2026 to Spring 2027.</strong> Current
+                stage: research design complete, analysis upcoming.
               </p>
               <Link href="/work/rangel-prosocial-aid" className="link">
                 Read the research design

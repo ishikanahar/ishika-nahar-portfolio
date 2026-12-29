@@ -165,7 +165,7 @@ export function BehavioralMLExplorer({
           </p>
         </div>
         <span className="t-small text-[color:var(--signal-ink)]">
-          Pending lab approval
+          Lab-approved sample
         </span>
       </div>
 

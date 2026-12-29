@@ -250,7 +250,7 @@ export const projects: Project[] = [
       'Reusable feature pipeline and human-in-the-loop review tools.',
     ],
     limitations:
-      'Experimental research on a specific dataset. Public demo uses a short precomputed sample; lab footage pending approval.',
+      'Experimental research on a specific dataset. Public demo uses a short precomputed sample from the lab.',
     learned:
       'A strong aggregate metric does not reveal where a system fails — frame-level review and domain context remain essential.',
   },

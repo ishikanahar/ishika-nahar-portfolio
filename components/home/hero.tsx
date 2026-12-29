@@ -42,6 +42,9 @@ export function Hero() {
             <a href="#contact" className="link">
               Contact me
             </a>
+            <a href="#explore" className="link">
+              Explore my brain
+            </a>
           </div>
           <dl className="mt-8 max-w-[35rem] border-t border-foreground/50 pt-4 leading-snug">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -67,7 +70,7 @@ export function Hero() {
                 </span>
                 <span className="flex items-center gap-2.5">
                   <span className="font-display text-[2.1rem] font-light leading-none tracking-[-0.03em]">Honors</span>
-                  <span className="w-[7rem] text-[0.82rem] text-muted-foreground">Cognitive Science Honors student</span>
+                  <span className="w-[7rem] text-[0.82rem] text-muted-foreground">Undergraduate student</span>
                 </span>
               </dd>
             </div>

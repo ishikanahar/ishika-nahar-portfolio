@@ -3,6 +3,7 @@ import { site } from '@/content/site'
 /** Ways to reach her, set as large type rather than icon buttons. */
 export function ContactLines() {
   const rows = [
+    ['Schedule', 'Schedule a conversation', site.links.schedule],
     ['Email', site.email, `mailto:${site.email}`],
     ['Phone', site.phone, `tel:+1${site.phone.replace(/\D/g, '')}`],
     ['Resume', 'Open the PDF', site.links.resume],
@@ -30,4 +31,4 @@ export function ContactLines() {
 }
 
 export const CONTACT_COPY =
-  'I’m looking for computational neuroscience research, post-baccalaureate and full-time roles from June 2027, especially in neurotechnology, machine learning and healthcare AI.'
+  'I’m always interested in conversations about computational neuroscience, neurotechnology, machine learning and building useful things. I’m looking for research, post-baccalaureate and full-time roles from June 2027.'

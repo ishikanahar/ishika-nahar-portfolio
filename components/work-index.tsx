@@ -83,7 +83,7 @@ export function WorkIndex() {
       )}
 
       {main.map((e) => {
-        const i = workIndex.indexOf(e)
+        const i = main.indexOf(e)
         return (
           <article key={e.slug} className="border-t border-border">
             <div className="wrap grid items-center gap-x-10 gap-y-9 py-16 lg:grid-cols-12 lg:py-24">
@@ -92,7 +92,7 @@ export function WorkIndex() {
                 <figcaption className="t-small mt-4 text-muted-foreground">{VISUAL[e.slug].note}</figcaption>
               </figure>
               <div className={LAYOUT[i][1]}>
-                <p className="t-mono text-[color:var(--signal-ink)]">{String(i + 1).padStart(2, '0')} / {e.short}</p>
+                <p className="t-mono text-[color:var(--signal-ink)]">{String(workIndex.indexOf(e) + 1).padStart(2, '0')} / {e.short} · {e.maturity}</p>
                 <h2 className="mt-2 text-[1.02rem] font-medium">{e.name}</h2>
                 <p className="t-1 mt-3 !text-[clamp(1.9rem,2.7vw,2.9rem)]">
                   <Link href={`/work/${e.slug}`} className="underline-offset-[0.14em] hover:underline hover:decoration-1">{e.question}</Link>
@@ -119,13 +119,14 @@ export function WorkIndex() {
         <section id="projects" className="scroll-mt-28 border-t border-border bg-ivory">
           <div className="wrap py-16 lg:py-24">
             <h2 className="t-1">Selected projects</h2>
+            <p className="t-body mt-3 max-w-[40rem] text-muted-foreground">Each entry is labeled by the kind of work it was, from coursework and hackathons to lab research and an industry internship.</p>
             <div className="mt-10 grid gap-x-10 gap-y-14 md:grid-cols-2">
               {projects.map((e) => (
                 <article key={e.slug}>
                   <Link href={`/work/${e.slug}`} tabIndex={-1} aria-hidden="true" className="block h-44 overflow-hidden border border-border sm:h-52">
                     <div className="h-[calc(100%/1.3)] w-[calc(100%/1.3)] origin-top-left scale-[1.3]"><Preview slug={e.slug} /></div>
                   </Link>
-                  <p className="t-mono mt-5 text-[color:var(--signal-ink)]">{e.short}</p>
+                  <p className="t-mono mt-5 text-[color:var(--signal-ink)]">{e.short} · {e.maturity}</p>
                   <h3 className="t-2 mt-1 !text-[clamp(1.7rem,2.4vw,2.4rem)]">{e.name}</h3>
                   <p className="font-display mt-1 text-[1.2rem] leading-snug text-primary">{e.question}</p>
                   <p className="t-body mt-3 text-muted-foreground">{e.did}</p>
@@ -160,7 +161,7 @@ export function WorkIndex() {
                     <Link href={`/work/${e.slug}`} className="group grid gap-x-8 gap-y-1.5 py-5 lg:grid-cols-12 lg:items-baseline">
                       <span className="font-medium lg:col-span-3">{e.name}</span>
                       <span className="t-3 transition-transform duration-500 group-hover:translate-x-2 lg:col-span-6">{e.question}</span>
-                      <span className="t-small text-muted-foreground lg:col-span-3">{e.place}<br />{e.when}</span>
+                      <span className="t-small text-muted-foreground lg:col-span-3">{e.place} · {e.maturity}<br />{e.when}</span>
                     </Link>
                   </li>
                 ))}

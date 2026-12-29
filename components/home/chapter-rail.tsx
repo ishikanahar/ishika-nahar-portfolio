@@ -5,8 +5,8 @@ import { cn } from '@/lib/utils'
 
 const CHAPTERS = [
   { label: 'Introduction', href: '#main', scenes: ['hero'] },
-  { label: 'Research', href: '#research', scenes: ['rangel', 'sternson'] },
-  { label: 'Building', href: '#building', scenes: ['care', 'decoding', 'recording', 'demos', 'explore'] },
+  { label: 'Research', href: '#research', scenes: ['rangel', 'sternson', 'decoding'] },
+  { label: 'Building', href: '#building', scenes: ['care', 'recording', 'demos', 'explore'] },
   { label: 'Experience', href: '#experience', scenes: ['experience'] },
   { label: 'Outside the lab', href: '#outside', scenes: ['outside'] },
   { label: 'Contact', href: '#contact', scenes: ['contact'] },

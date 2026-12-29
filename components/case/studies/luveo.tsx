@@ -43,8 +43,10 @@ export function LuveoStudy() {
         <h1 className="t-1 rise mt-8 max-w-[14em] !text-[clamp(2.6rem,5.4vw,5.8rem)]">{e.question}</h1>
         <div className="mt-10 grid gap-10 lg:grid-cols-12">
           <p className="t-lead lg:col-span-7">
-            At Luveo Health I worked on Pip, an AI compliance assistant for hospital pharmacies. I built the system that tests its
-            answers and records why each failure happened, and I improved the context Pip works from so fewer answers failed in the first place.
+            I built evaluation infrastructure for Pip, Luveo Health’s AI compliance assistant for hospital pharmacies. It links
+            each individual response to its test scenario, retrieved evidence and failure records. I also wrote automated checks for
+            43 pharmacy knowledge cards and a React and FastAPI demo covering eight medication scenarios in HL7 v2.5 and FHIR R4. The
+            rest of this page starts with the pharmacy problem that makes those failures matter.
           </p>
           <Facts
             className="self-end lg:col-span-4 lg:col-start-9 lg:!grid-cols-2"

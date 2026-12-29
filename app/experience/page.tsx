@@ -29,7 +29,7 @@ export default function ExperiencePage() {
             </div>
             <div className="border-t border-foreground/60 pt-5">
               <h3 className="t-2">B.S. Neurobiology</h3>
-              <p className="t-lead mt-2 text-muted-foreground">A second full degree, in progress alongside the first</p>
+              <p className="t-lead mt-2 text-muted-foreground">In progress alongside Cognitive Science</p>
             </div>
           </div>
           <dl className="mt-12 grid gap-x-10 gap-y-6 sm:grid-cols-3">

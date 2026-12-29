@@ -17,7 +17,6 @@ export function Preview({ slug }: { slug: string }) {
     case 'owkin-foundation-model-evaluation': return <Tile />
     case 'designed-to-expire': return <Lens />
     case 'skillsoft-product-analytics': return <Chat />
-    case 'style-adaptive-extraction': return <Note />
     default:
       // eslint-disable-next-line @next/next/no-img-element
       return <img src="/about/aaf-adwave-team.png" alt="" loading="lazy" className="size-full object-cover" />

@@ -16,7 +16,7 @@ export default function ContactPage() {
           <h1 className="t-hero rise">Say hello.</h1>
           <p className="t-lead mt-8 max-w-[31rem]">{CONTACT_COPY}</p>
           <p className="t-body mt-5 max-w-[31rem] text-muted-foreground">
-            I’m in San Diego. Email is the best way to reach me.
+            Available for opportunities from June 2027. I’m in San Diego, and email is the best way to reach me.
           </p>
         </div>
         <div className="lg:col-span-6 lg:self-end">

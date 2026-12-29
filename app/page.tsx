@@ -26,12 +26,12 @@ export default function HomePage() {
           <Hero />
           <RangelScene />
           <SternsonScene />
-          <div id="building">
-            <CareScene />
-          </div>
           <div data-tone="dark" className="relative my-[22vh]">
             <div className="mind-depth" aria-hidden="true" />
             <DecodingScene />
+          </div>
+          <div id="building">
+            <CareScene />
           </div>
           <div data-scene="demos">
             <LandingDemos />
@@ -44,7 +44,8 @@ export default function HomePage() {
             <div className="wrap py-28 lg:py-40">
               <ChapterMark n="06">Contact</ChapterMark>
               <h2 className="t-hero mt-5">Let’s talk.</h2>
-              <p className="t-lead mb-10 mt-6 max-w-[38rem]">{CONTACT_COPY}</p>
+              <p className="t-lead mt-6 max-w-[38rem]">{CONTACT_COPY}</p>
+              <p className="t-body mb-10 mt-4 text-[color:var(--signal-ink)]">Available for opportunities from June 2027</p>
               <ContactLines />
             </div>
           </section>

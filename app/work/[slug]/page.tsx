@@ -4,14 +4,12 @@ import { PageShell } from '@/components/page-shell'
 import { AdwaveStudy } from '@/components/case/studies/adwave'
 import { DecoderStudy } from '@/components/case/studies/decoder'
 import { DteStudy } from '@/components/case/studies/dte'
-import { HealthTextStudy } from '@/components/case/studies/health-text'
 import { LuveoStudy } from '@/components/case/studies/luveo'
 import { MomentumStudy } from '@/components/case/studies/momentum'
 import { OwkinStudy } from '@/components/case/studies/owkin'
 import { RangelStudy } from '@/components/case/studies/rangel'
 import { SkillsoftStudy } from '@/components/case/studies/skillsoft'
 import { SternsonStudy } from '@/components/case/studies/sternson'
-import { StyleStudy } from '@/components/case/studies/style-adaptive'
 import { workIndex } from '@/content/work-index'
 
 const STUDIES: Record<string, React.ComponentType> = {
@@ -21,9 +19,7 @@ const STUDIES: Record<string, React.ComponentType> = {
   'luveo-compliance-copilot': LuveoStudy,
   'owkin-foundation-model-evaluation': OwkinStudy,
   'designed-to-expire': DteStudy,
-  'health-text-robustness': HealthTextStudy,
   momentum: MomentumStudy,
-  'style-adaptive-extraction': StyleStudy,
   'skillsoft-product-analytics': SkillsoftStudy,
   'adwave-aaf': AdwaveStudy,
 }

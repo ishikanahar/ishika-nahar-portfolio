@@ -26,7 +26,7 @@ const plex = IBM_Plex_Mono({
 
 const TITLE = 'Ishika Nahar: Computational Neuroscience, Machine Learning & Healthcare AI'
 const DESCRIPTION =
-  'Cognitive Science Honors student at UC San Diego, double majoring in Cognitive Science and Neurobiology. I study how the brain shapes behavior and build machine learning systems for neuroscience and healthcare.'
+  'UC San Diego undergraduate double majoring in Cognitive Science and Neurobiology. I use machine learning to study behavior, analyze neural recordings and evaluate AI systems in healthcare.'
 
 const SHARE_TITLE = 'Ishika Nahar | Computational Neuroscience & Healthcare AI'
 const SHARE_DESCRIPTION = 'UC San Diego Cognitive Science and Neurobiology student building machine learning for neuroscience and healthcare.'

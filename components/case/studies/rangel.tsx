@@ -84,7 +84,7 @@ export function RangelStudy() {
         <p className="t-small mt-4 text-muted-foreground">Lab recordings are private research data, so there is no public repository for this project.</p>
       </header>
 
-      <Outline items={[['demo', 'The task'], ['why', 'Rationale'], ['hypothesis', 'Aims'], ['regions', 'Circuitry'], ['states', 'Behaviors'], ['pipeline', 'Methods'], ['next', 'Plan for next quarter'], ['checks', 'Rigor']]} />
+      <Outline items={[['demo', 'The task'], ['why', 'Rationale'], ['hypothesis', 'Aims'], ['regions', 'Circuitry'], ['states', 'Behaviors'], ['pipeline', 'Methods'], ['progress', 'Progress'], ['next', 'Plan for next quarter'], ['checks', 'Rigor']]} />
 
       <Section id="demo" kicker="Experimental paradigm" title="One rat inside, one outside" className="bg-ivory" lead="One rat sits in a restraining enclosure. A free partner can approach it and press a lever that opens the door. The lab has already recorded these sessions with video and electrophysiology, and I analyze them from the recipient’s side.">
         <AidExplorer />
@@ -195,6 +195,37 @@ export function RangelStudy() {
 
       <Section id="pipeline" kicker="Methods" title="From video and voltage to a prediction, step by step" lead="The full workflow from my proposal. MATLAB handles access to the lab’s recordings and established signal analyses. Python is the likely home for features and modeling. Every plot here is an illustration of the method, drawn from synthetic data.">
         <RangelMethods />
+      </Section>
+
+      <Section id="progress" kicker="Progress" title="Where the thesis stands" lead="I’ll keep this list current as the work moves from design to analysis.">
+        <dl className="border-b border-border">
+          {[
+            ['Research question', 'Complete'],
+            ['Experimental design and analysis proposal', 'Complete'],
+            ['Behavioral annotation', 'Planned'],
+            ['Neural signal preprocessing', 'Planned'],
+            ['Spectral analysis', 'Planned'],
+            ['Behavioral decoding', 'Planned'],
+            ['Final thesis', 'June 2027'],
+          ].map(([a, b]) => (
+            <div key={a} className="grid grid-cols-[1fr_auto] gap-6 border-t border-border py-3">
+              <dt>{a}</dt>
+              <dd className={b === 'Complete' ? 'text-[color:var(--signal-ink)]' : 'text-muted-foreground'}>{b}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-12 grid gap-10 md:grid-cols-3">
+          {[
+            ['What the lab provides', 'Recorded sessions of the helping task, with video and local field potentials from the recipient, plus the lab’s existing MATLAB tools.'],
+            ['What I proposed', 'The recipient-side research question, the behavioral-state vocabulary, the synchronization and signal-quality plan, and two aims with their controls.'],
+            ['What I will carry out', 'Annotation, preprocessing, spectral analysis and decoding, with validation grouped by recording session.'],
+          ].map(([a, b]) => (
+            <div key={a} className="border-t border-foreground/50 pt-3">
+              <h3 className="t-3">{a}</h3>
+              <p className="t-body mt-2 text-muted-foreground">{b}</p>
+            </div>
+          ))}
+        </div>
       </Section>
 
       <Band id="next">
